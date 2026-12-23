@@ -15,6 +15,7 @@ def align(labels, ids):
 
 def decode(row, tags):
     spans = []
+    prev = None
     for (a, b), tag in zip(row["offsets"], tags, strict=True):
         if tag == "O":
             prev = None
@@ -62,3 +63,35 @@ def counts(gold, pred):
 
 def prf(tp, fp, fn):
     return tp / max(1, tp + fp), tp / max(1, tp + fn), 2 * tp / max(1, 2 * tp + fp + fn)
+
+
+PATTERNS = {
+    "ПОЧТА": r"(?<![\w.+-])[\w.+-]+@[\w-]+(?:\.[\w-]+)+",
+    "ТЕЛЕФОН": r"(?<!\w)(?:\+7|8)[ -]?(?:\(\d{3}\)|\d{3})[ -]?\d{3}[ -]?\d{2}[ -]?\d{2}(?!\w)",
+    "ИДЕНТИФИКАТОР": r"\bполис \d{4} \d{6}\b",
+}
+
+
+def rules(text):
+    return sorted(
+        [m.start(), m.end(), t]
+        for t, p in PATTERNS.items()
+        for m in re.finditer(p, text, re.I)
+    )
+
+
+def mask(text, spans):
+    merged = []
+    for a, b, t in sorted(spans):
+        if not (0 <= a < b <= len(text) and t in TYPES):
+            raise ValueError("Недопустимый диапазон")
+        if merged and a < merged[-1][1]:
+            old = merged[-1]
+            old[1] = max(old[1], b)
+            if old[2] != t:
+                old[2] = "СКРЫТО"
+        else:
+            merged.append([a, b, t])
+    for a, b, t in reversed(merged):
+        text = text[:a] + f"[{t}]" + text[b:]
+    return text
