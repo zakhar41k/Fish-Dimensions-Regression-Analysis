@@ -1,6 +1,6 @@
 import re
 
-TYPES = "ИМЯ ДАТА ТЕЛЕФОН ПОЧТА ИДЕНТИФИКАТОР МЕСТО ОРГАНИЗАЦИЯ ВОЗРАСТ".split()
+TYPES = ["ИМЯ", "ДАТА", "ТЕЛЕФОН", "ПОЧТА", "ИДЕНТИФИКАТОР", "МЕСТО", "ОРГАНИЗАЦИЯ", "ВОЗРАСТ"]
 LABELS = ["O"] + [p + "-" + t for t in TYPES for p in "BI"]
 
 
@@ -76,7 +76,7 @@ def rules(text):
     return sorted(
         [m.start(), m.end(), t]
         for t, p in PATTERNS.items()
-        for m in re.finditer(p, text, re.I)
+        for m in re.finditer(p, text, re.IGNORECASE)
     )
 
 

@@ -1,13 +1,20 @@
 import os
 
 os.environ["HF_HUB_DISABLE_TELEMETRY"] = "1"
-import json, random, time, platform, hashlib, subprocess
+import hashlib
+import json
+import platform
+import random
+import subprocess
+import time
 from pathlib import Path
+
 import numpy as np
 import torch
-from transformers import BertTokenizerFast, BertForTokenClassification
 from huggingface_hub import hf_hub_download
-from .core import LABELS, align, decode, counts, prf
+from transformers import BertForTokenClassification, BertTokenizerFast
+
+from .core import LABELS, align, counts, decode, prf
 
 
 def files(c):

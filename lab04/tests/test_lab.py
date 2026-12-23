@@ -1,6 +1,7 @@
 import unittest
 from collections import Counter
-from src.core import align, annotate, counts, decode, LABELS, mask, prf, TYPES, rules
+
+from src.core import LABELS, TYPES, align, annotate, counts, decode, mask, prf, rules
 from src.data import generate
 
 

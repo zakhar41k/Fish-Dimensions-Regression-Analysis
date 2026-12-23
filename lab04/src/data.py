@@ -1,5 +1,8 @@
-import random, json, string
+import json
+import random
+import string
 from pathlib import Path
+
 from .core import TYPES, annotate
 
 SEED = 4206
