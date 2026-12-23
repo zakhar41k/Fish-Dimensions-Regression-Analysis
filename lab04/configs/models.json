@@ -1,0 +1,5 @@
+{
+"SciBERT":{"name":"allenai/scibert_scivocab_uncased","revision":"24f92d32b1bfb0bcaf9ab193ff3ad01e87732fc1","lower":true,"freeze":true,"lr":0.005,"epochs":16},
+"RuBERT":{"name":"cointegrated/rubert-tiny2","revision":"e8ed3b0c8bbf4fb6984c3de043bf7d2f4e5969ae","lower":false,"freeze":false,"lr":0.0003,"epochs":12},
+"common":{"batch":16,"max_length":160,"weight_decay":0.01,"seed":4206,"selection":"val micro-F1"}
+}
