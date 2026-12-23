@@ -12,11 +12,11 @@
     "lr": 0.0003,
     "epochs": 12
   },
-  "commit": "af327f2af88d8c029a176ed98f167c8815045d08",
+  "commit": "b449f10f5b2529acf78bf44ccd635192cfd41549",
   "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
   "python": "3.12.16",
   "torch": "2.8.0+cpu",
-  "seconds": 39.2,
+  "seconds": 38.38,
   "history": [
     [
       1,
