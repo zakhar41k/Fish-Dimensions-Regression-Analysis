@@ -1,6 +1,15 @@
 import re
 
-TYPES = ["ИМЯ", "ДАТА", "ТЕЛЕФОН", "ПОЧТА", "ИДЕНТИФИКАТОР", "МЕСТО", "ОРГАНИЗАЦИЯ", "ВОЗРАСТ"]
+TYPES = [
+    "ИМЯ",
+    "ДАТА",
+    "ТЕЛЕФОН",
+    "ПОЧТА",
+    "ИДЕНТИФИКАТОР",
+    "МЕСТО",
+    "ОРГАНИЗАЦИЯ",
+    "ВОЗРАСТ",
+]
 LABELS = ["O"] + [p + "-" + t for t in TYPES for p in "BI"]
 
 
@@ -44,20 +53,20 @@ def annotate(text, entities):
         )
         for i, j in offsets
     ]
-    row = dict(
-        text=text,
-        entities=entities,
-        tokens=[m.group() for m in matches],
-        offsets=offsets,
-        bio=tags,
-    )
+    row = {
+        "text": text,
+        "entities": entities,
+        "tokens": [m.group() for m in matches],
+        "offsets": offsets,
+        "bio": tags,
+    }
     if decode(row, tags) != entities:
         raise ValueError("Граница внутри токена")
     return row
 
 
 def counts(gold, pred):
-    a, b = map(lambda x: set(map(tuple, x)), (gold, pred))
+    a, b = (set(map(tuple, x)) for x in (gold, pred))
     return len(a & b), len(b - a), len(a - b)
 
 

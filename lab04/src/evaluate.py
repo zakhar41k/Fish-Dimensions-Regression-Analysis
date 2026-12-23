@@ -107,7 +107,22 @@ if __name__ == "__main__":
         parts.extend(d)
         matrices += f"\n### {name}\n\n" + m
     out = table(
-        ["Метод", "TP", "FP", "FN", "Pμ", "Rμ", "F1μ", "Pмак", "Rмак", "F1мак", "Acc", "95%ДИ", "Границы"], full
+        [
+            "Метод",
+            "TP",
+            "FP",
+            "FN",
+            "Pμ",
+            "Rμ",
+            "F1μ",
+            "Pмак",
+            "Rмак",
+            "F1мак",
+            "Acc",
+            "95%ДИ",
+            "Границы",
+        ],
+        full,
     )
     out += "\n### Строгая оценка по классам\n\n" + table(
         ["Метод", "Тип", "TP", "FP", "FN", "P", "R", "F1"], parts
@@ -118,7 +133,7 @@ if __name__ == "__main__":
     )
     Path("reports/metrics.md").write_text(out, encoding="utf8")
     examples = [
-        dict(id=r["id"], before=r["text"], after=mask(r["text"], r["entities"]))
+        {"id": r["id"], "before": r["text"], "after": mask(r["text"], r["entities"])}
         for r in rows[:3]
     ]
     Path("reports/masking.json").write_text(

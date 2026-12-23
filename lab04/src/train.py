@@ -97,7 +97,7 @@ def run(name, c, rows):
                 tags = [LABELS[j] for j in p[mask].tolist()]
                 e = decode(r, tags)
                 scores.append(counts(r["entities"], e))
-                preds.append(dict(id=r["id"], entities=e, bio=tags))
+                preds.append({"id": r["id"], "entities": e, "bio": tags})
         return float(prf(*np.sum(scores, axis=0))[2]), preds
 
     train, val = prepare("train"), prepare("val")
@@ -131,18 +131,18 @@ def run(name, c, rows):
         ).strip()
     except (OSError, subprocess.CalledProcessError):
         commit = "archive"
-    result = dict(
-        config=c,
-        commit=commit,
-        platform=platform.platform(),
-        python=platform.python_version(),
-        torch=torch.__version__,
-        seconds=round(time.monotonic() - start, 2),
-        history=log,
-        epoch=epoch,
-        test_f1=score,
-        predictions=preds,
-    )
+    result = {
+        "config": c,
+        "commit": commit,
+        "platform": platform.platform(),
+        "python": platform.python_version(),
+        "torch": torch.__version__,
+        "seconds": round(time.monotonic() - start, 2),
+        "history": log,
+        "epoch": epoch,
+        "test_f1": score,
+        "predictions": preds,
+    }
     Path(f"reports/{name}.json").write_text(
         json.dumps(result, ensure_ascii=False, indent=2), encoding="utf8"
     )

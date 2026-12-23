@@ -24,6 +24,9 @@ def probe(name, c):
     output = []
     for text in [
         "Гиперкалиемия.",
+        "Температура повышена. Глюкоза 5 ммоль/л.",
+        "Температура нормальная. Тахикардия.",
+        "Острый бронхит. Лихорадка.",
         "Глюкоза в норме.",
         "Диагноз — тахикардия.",
         "Отмечена гипертермия.",
@@ -48,7 +51,7 @@ def probe(name, c):
                 ],
             )
         output.append([n, pred])
-    return dict(pieces=len(tok.tokenize("Квазипримерович")), cases=output)
+    return {"pieces": len(tok.tokenize("Квазипримерович")), "cases": output}
 
 
 if __name__ == "__main__":
