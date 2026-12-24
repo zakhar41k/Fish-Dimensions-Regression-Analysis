@@ -138,3 +138,54 @@ The p-value was less than 0.05. We reject the null hypothesis showing there is a
 **Hypothesis Testing Market Fish Versus Wild Fish Conclusion**
 
 The fish captured for use in markets is statistically different from the fish found in the wild. The consequence of this is that the work done following this hypothesis testing such as (Linear Regression and Prediction Pipeline) will not have a use case in the population of fish as a whole but only for fish found in fish markets similar to where Aung Pyae's fish market data was collected.
+
+
+---
+
+# Лабораторная работа № 1 — исследовательский анализ FishGrow
+
+Дисциплина «Введение в искусственный интеллект». Исходная версия: [1f65547b](https://github.com/zakhar41k/Fish-Dimensions-Regression-Analysis/tree/1f65547b63c3043e2dcfff0c6435afa993331d4e) (ветка master). CSV: `assets/data/Fish.csv`. Исходное приложение сохранено без изменений.
+
+## Запуск
+
+Выполните из корня проекта:
+
+```bash
+git clone https://github.com/zakhar41k/Fish-Dimensions-Regression-Analysis.git
+cd Fish-Dimensions-Regression-Analysis
+git switch lab/01-eda
+```
+
+Исходный lock-файл рассчитан на Python 3.7. Для воспроизведения исторического окружения с установленным Python 3.7 и pipenv: `pipenv sync`, затем `pipenv run python run.py`. В современном Python 3.12 использованы совместимые версии, указанные в `requirements-lab01.txt`:
+
+```bash
+python -m venv .venv
+source .venv/bin/activate  # Windows: .venv\Scripts\activate
+python -m pip install -r requirements-lab01.txt
+python run.py
+# Открыть http://127.0.0.1:8050/ и /predictions; остановить Ctrl+C
+```
+
+Для собственного анализа (из корня, после установки зависимостей):
+
+```bash
+python src/data_checks.py
+python -m unittest discover -s tests -v
+python -m pip install notebook
+jupyter notebook notebooks/01-eda.ipynb
+```
+
+В Jupyter выполнить **Restart Kernel and Run All Cells**. CSV не изменяется. PNG сохраняются в `reports/figures/`. Для запуска headless: `jupyter execute notebooks/01-eda.ipynb` (команда из nbclient).
+Подробнее о проверке исходного приложения и ограничениях среды — в отчёте.
+
+## Результаты и материалы
+
+- 159 строк, 7 полей. Групповое стратифицированное разбиение 95/32/32, seed=42, без пересечения групп. Статистики и 9 графиков рассчитаны исключительно на train.
+- На train: нет пропусков и полных дубликатов, строка 40 с нулевой массой, четыре строки с флагами IQR/MAD, высокая корреляция длин.
+- Две гипотезы: связь приблизительного объёма с массой и длины с массой внутри видов.
+- `notebooks/01-eda.ipynb` — собственный воспроизводимый анализ.
+- `src/data_checks.py` — функции проверок, разбиения и поиска аномалий.
+- `tests/test_data_checks.py` — тесты схемы, масштаба, разбиения и MAD.
+- [Отчёт](reports/lab01-report.md), [графики](reports/figures/).
+
+Группировка по близким геометрическим измерениям (относительное отличие не более 1% по всем пяти величинам, один вид) предотвращает перенос почти одинаковых записей между выборками. Ранее проведённая лабораторная №2 использовала другой split: результаты прежнего эксперимента не изменяются. Полный датасет уже был изучен исходным автором и предыдущей редакцией EDA; для действительно независимой оценки требуется новый набор данных.
